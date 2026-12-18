@@ -1,0 +1,14 @@
+{
+  "title": "Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals of a Deformed 3D Pascal Pyramid",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["Octet Truss", "Pascal pyramid", "phase transition", "ACSV", "modular fractals", "Franel numbers", "Digital Disjunction Theorem"],
+  "description": "Exact study of the unified 3-parameter Octet Truss recurrence G=(1-e1+alpha e3)^-1: critical threshold alpha_c=4 with Franel diagonal A000172, supercritical sign nucleation, ACSV asymptotics, and the Borrow-Free Digit Disjointness Theorem for p in {2,3} with interference threshold at p>=5."
+}

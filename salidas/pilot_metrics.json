@@ -1,0 +1,185 @@
+{
+  "H1_H2": {
+    "alpha_0": {
+      "S_alpha_36": 150094635296999121,
+      "C_alpha_12": 3384731762521200,
+      "sign_changes_S": 0,
+      "sign_changes_C": 0,
+      "first_negative_n": null
+    },
+    "alpha_3": {
+      "S_alpha_36": 531637489149489,
+      "C_alpha_12": 6350923156059,
+      "sign_changes_S": 0,
+      "sign_changes_C": 0,
+      "first_negative_n": null
+    },
+    "alpha_4": {
+      "S_alpha_36": 1710351420985,
+      "C_alpha_12": 2046924400,
+      "sign_changes_S": 0,
+      "sign_changes_C": 0,
+      "first_negative_n": null
+    },
+    "alpha_5": {
+      "S_alpha_36": -926603600939,
+      "C_alpha_12": -17681532725,
+      "sign_changes_S": 3,
+      "sign_changes_C": 3,
+      "first_negative_n": 6
+    },
+    "alpha_6": {
+      "S_alpha_36": 5530700641149,
+      "C_alpha_12": 104685722064,
+      "sign_changes_S": 4,
+      "sign_changes_C": 3,
+      "first_negative_n": 5
+    },
+    "franel_c_m": {
+      "6": {
+        "c_m": 0.3475341796875,
+        "ratio_to_limit": 0.9455359112502718
+      },
+      "7": {
+        "c_m": 0.350341796875,
+        "ratio_to_limit": 0.9531745926548226
+      },
+      "8": {
+        "c_m": 0.3524599075317383,
+        "ratio_to_limit": 0.958937334298677
+      },
+      "9": {
+        "c_m": 0.3541140854358673,
+        "ratio_to_limit": 0.9634378545449364
+      },
+      "10": {
+        "c_m": 0.3554416820406914,
+        "ratio_to_limit": 0.9670498453616204
+      },
+      "11": {
+        "c_m": 0.3565306682139635,
+        "ratio_to_limit": 0.9700126490047317
+      },
+      "12": {
+        "c_m": 0.3574400441721082,
+        "ratio_to_limit": 0.9724867873068307
+      }
+    },
+    "c_infinity": 0.3675525969478614
+  },
+  "H3": {
+    "alpha0_p2": {
+      "T_81": 27,
+      "D_hat": 0.6281865868425808,
+      "D_theory": 2.0
+    },
+    "alpha1_p2": {
+      "T_81": 235,
+      "D_hat": 1.1097268076782674,
+      "D_theory": 2.321928094887362
+    },
+    "alpha2_p2": {
+      "T_81": 27,
+      "D_hat": 0.6281865868425808,
+      "D_theory": null
+    },
+    "alpha3_p2": {
+      "T_81": 235,
+      "D_hat": 1.1097268076782674,
+      "D_theory": null
+    },
+    "alpha4_p2": {
+      "T_81": 27,
+      "D_hat": 0.6281865868425808,
+      "D_theory": null
+    },
+    "alpha0_p3": {
+      "T_81": 3,
+      "D_hat": 1.2367938093035353,
+      "D_theory": 2.095903274289385
+    },
+    "alpha1_p3": {
+      "T_81": 481,
+      "D_hat": 1.5553431817544776,
+      "D_theory": 2.464973520717927
+    },
+    "alpha2_p3": {
+      "T_81": 481,
+      "D_hat": 1.5553431817544776,
+      "D_theory": 2.464973520717927
+    },
+    "alpha3_p3": {
+      "T_81": 3,
+      "D_hat": 1.2367938093035353,
+      "D_theory": null
+    },
+    "alpha4_p3": {
+      "T_81": 481,
+      "D_hat": 1.5553431817544776,
+      "D_theory": null
+    },
+    "alpha0_p5": {
+      "T_81": 90,
+      "D_hat": 0.9713697640889009,
+      "D_theory": 2.2090619551221677
+    },
+    "alpha1_p5": {
+      "T_81": 801,
+      "D_hat": 1.5185110685759418,
+      "D_theory": null
+    },
+    "alpha2_p5": {
+      "T_81": 820,
+      "D_hat": 1.5311928523677298,
+      "D_theory": null
+    },
+    "alpha3_p5": {
+      "T_81": 820,
+      "D_hat": 1.5311928523677298,
+      "D_theory": null
+    },
+    "alpha4_p5": {
+      "T_81": 747,
+      "D_hat": 1.5237337139581684,
+      "D_theory": null
+    },
+    "alpha0_p7": {
+      "T_81": 675,
+      "D_hat": 0.7819706242389145,
+      "D_theory": 2.276989408269624
+    },
+    "alpha1_p7": {
+      "T_81": 1063,
+      "D_hat": 1.4602540672656599,
+      "D_theory": null
+    },
+    "alpha2_p7": {
+      "T_81": 1063,
+      "D_hat": 1.4802918892159747,
+      "D_theory": null
+    },
+    "alpha3_p7": {
+      "T_81": 1045,
+      "D_hat": 1.4648134508662596,
+      "D_theory": null
+    },
+    "alpha4_p7": {
+      "T_81": 1062,
+      "D_hat": 1.46650493292998,
+      "D_theory": null
+    }
+  },
+  "exploratory": {
+    "expA_prime_layers": {
+      "S_36": 292185953608850946621,
+      "sign_changes": 0,
+      "negative_nodes_total": 0
+    },
+    "expB_mobius_layers": {
+      "S_36": 579532534486278890697,
+      "sign_changes": 0,
+      "negative_nodes_total": 0
+    }
+  },
+  "runtime_s": 0.748
+}

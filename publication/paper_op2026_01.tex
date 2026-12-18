@@ -1,0 +1,511 @@
+% ============================================================================
+% OP-2026-01 — Mathematical Working Paper (Octet-Pascal-Research)
+% English mathematical manuscript. All empirical/exact table metrics come from
+% metrics_macros.tex (strictly alphabetical macro names).
+% Compilation: Tectonic.
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals of a Deformed 3D Pascal Pyramid}]{hyperref}
+\usepackage{cleveref}
+
+% Mathematical theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT: algorithmically generated macros from summary_metrics.json
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Experimental Mathematics \& Analytic Combinatorics}}
+\fancyhead[R]{\small \textbf{OP-2026-01} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Deformed 3D Pascal Pyramid}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-01}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals of a Deformed 3D Pascal Pyramid}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic scripts, verification tests, OEIS tables, and reproducibility manifests are openly archived in the accompanying repository.}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We study the three-dimensional Pascal pyramid deformed by a body-diagonal coupling $-\alpha$, defined by the rational generating function $G_\alpha(x,y,z) = (1 - (x+y+z) + \alpha xyz)^{-1}$, around two main axes: the critical phase transition at $\alpha_c = 4$ and a complete modular classification modulo every prime $p$. On the first axis, we prove that the univariate layer sum $S_\alpha(n)$ undergoes a double-root bifurcation at $\alpha_c(d) = (d-1)^{d-1}$ ($\alpha_c(3)=4$), yielding the closed form $S_4(n) = ((3n+4)2^{n+1}+(-1)^n)/9$ and strict complex-conjugate root dominance ($|t_{1,2}| < |t_3|$) for every $\alpha > 4$, which forces infinite sign oscillations. At $\alpha = 4$, the singular hypersurface develops an isolated Lorentzian quadratic cone point at $(1/2,1/2,1/2)$ with Hessian eigenvalues $\{4,-2,-2\}$; via MacMahon's Master Theorem we exhibit a direct $3\times 3$ matrix representation linking $G_4$ to the Franel diagonal $C_4(m) = \sum_{k=0}^m \binom{m}{k}^3$ (\texttt{A000172}, verified through $m=20$ with $m C_4(m)/(8^m c_\infty) = \ValHTwoFranelCTwoZeroOverCinf$). Combining the classical non-negativity of $G_4$ with supercritical layer-sum oscillation yields a short proof that $V_\alpha(i,j,k) \ge 0$ for all $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ if and only if $\alpha \le 4$, pinning down the exact positivity interval of the $d=3$ Gillis--Reznick--Zeilberger (GRZ) family. Above $\alpha_c = 4$, exact rational sweeps down to $\alpha = 4.005$ reveal that the first negative layer $n_{\mathrm{neg}}(\alpha)$ grows from $5$ to $77$ while $n_{\mathrm{neg}}(\alpha)\sqrt{\alpha-4}$ oscillates in $[5.37, 5.44]$, consistent with the quarter-period heuristic $\pi\sqrt{3} \approx 5.4414$. On the second axis, because $Q(x,y,z) = 1 - x - y - z + \alpha xyz$ has degree $1$ in each variable, the identity $1/Q = Q^{p-1}/Q^p \equiv Q^{p-1} G_\alpha(x^p,y^p,z^p) \pmod p$ yields the full Lucas congruence $V_\alpha(i,j,k) \equiv \prod_t V_\alpha(i_t,j_t,k_t) \pmod p$ for every prime $p$ and every $\alpha \in \mathbb{Z}$. Consequently, the modular layer-support generating function factors as an exact infinite product $\prod_{t \ge 0} P_{p,\alpha}(q^{p^t})$ and the exact fractal dimension is $D_{\alpha,p} = \log_p K(p,\alpha)$ for all $p$, where $K(p,\alpha)$ counts non-zero residues in $\{0,\dots,p-1\}^3$. We classify $K(p,\alpha)$ and $P_{p,\alpha}(q)$ for $p \in \{2,3,5,7,11\}$, prove why $p \in \{2,3\}$ are $\alpha$-invariant ($D_{\alpha,2} = \log_2 5$, $D_{\alpha,3} = \log_3 15$) while $p = 5$ is the exact threshold of intra-digit cancellation ($K(5,\alpha) = 35, 61, 65, 65, 64$), and prove $N_{2,5}(n) = N_{3,5}(n)$ for all $n \ge 0$ via $P_{5,2} = P_{5,3}$, alongside iso-dimensional non-equivalent pairs at $p \in \{7, 11\}$.
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} Deformed Pascal pyramid, rational positivity, Gillis--Reznick--Zeilberger family, Franel numbers, analytic combinatorics in several variables (ACSV), Lucas congruences, modular fractals, $p$-automatic sequences. \\
+\noindent\textbf{MSC 2020:} 05A15, 05A16, 11B65, 11B85, 05A10.
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Symmetric multivariate rational generating functions sit at the intersection of enumerative combinatorics, positivity theory, analytic combinatorics in several variables (ACSV), and modular arithmetic \cite{flajolet2009analytic,pemantle2013acsv,melczer2021invitation}. Motivated geometrically by directed walks on the tetrahedral--octahedral (octet-truss) lattice \cite{deshpande2001octet}, we consider the three-dimensional Pascal pyramid deformed by a body-diagonal coupling $-\alpha$ along $(1,1,1)$:
+\begin{equation}
+\label{eq:recurrence}
+V_\alpha(i,j,k) = V_\alpha(i-1,j,k) + V_\alpha(i,j-1,k) + V_\alpha(i,j,k-1) - \alpha\, V_\alpha(i-1,j-1,k-1),
+\end{equation}
+with $V_\alpha(0,0,0) = 1$ and $V_\alpha(i,j,k) = 0$ if $\min(i,j,k) < 0$. Its rational generating function is
+\begin{equation}
+\label{eq:gf}
+G_\alpha(x,y,z) = \sum_{i,j,k \ge 0} V_\alpha(i,j,k)\, x^i y^j z^k = \frac{1}{1 - (x+y+z) + \alpha xyz}.
+\end{equation}
+
+At the critical coupling $\alpha = 4$, $G_4(x,y,z) = (1 - (x+y+z) + 4xyz)^{-1}$ is the $d=3$ case of the Gillis--Reznick--Zeilberger (GRZ) rational family $(1 - (x_1+\dots+x_d) + \alpha x_1\cdots x_d)^{-1}$ \cite{gillis1983positivity}, a classical benchmark in rational positivity theory: non-negativity of its Taylor coefficients and related Szeg\H{o}-type rational functions was established via elementary and operator-based techniques by Gillis, Reznick, and Zeilberger \cite{gillis1983positivity}, Straub \cite{straub2008szego}, and Kauers and Zeilberger \cite{kauers2008experiments}, and later placed in a general framework of complete monotonicity by Scott and Sokal \cite{scott2014completemonotonicity}. Diagonals of rational power series are always D-finite \cite{lipshitz1988diagonal,lipshitz1989dfinite}, admit algorithmic and differential-Galois analyses \cite{bostan2015galois,bostan2017algebraic}, and near isolated quadratic cone points their asymptotics are governed by the ACSV theory of Baryshnikov and Pemantle \cite{baryshnikov2011quadratic} and Pemantle and Wilson \cite{pemantle2013acsv}. Modulo a prime $p$, the undeformed pyramid ($\alpha = 0$) obeys the classical Kummer--Lucas theorem \cite{fine1947binomial}, while rational power series over $\mathbb{F}_p$ fall within the broader theory of $p$-automatic sequences and Lucas congruences developed by Allouche and Shallit \cite{allouche2003automatic} and Rowland and Yassawi \cite{rowland2015congruences}.
+
+This paper organizes a unified analytical and exact computational study of \eqref{eq:gf} around two complementary axes:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Critical phase transition at $\alpha_c = 4$, exact positivity, and supercritical sign nucleation:} We separate the one-dimensional layer sum $S_\alpha(n)$ (proving the dimensional threshold $\alpha_c(d) = (d-1)^{d-1}$ and strict complex-root dominance for all $\alpha > 4$) from the three-dimensional central diagonal $C_\alpha(m) = V_\alpha(m,m,m)$ (exhibiting a $3\times 3$ MacMahon matrix representation linking $G_4$ to the Franel numbers \texttt{A000172}), deduce that $V_\alpha \ge 0$ everywhere if and only if $\alpha \le 4$ (Corollary~\ref{cor:positivity_interval}), and document exact rational sign-nucleation scaling $n_{\mathrm{neg}}(\alpha)\sqrt{\alpha-4}$ oscillating near $\pi\sqrt{3} \approx 5.4414$ as $\alpha \to 4^+$.
+    \item \textbf{Complete modular classification for all primes $p$:} Exploiting the full Lucas congruence for degree-$1$-per-variable denominators \cite{rowland2015congruences}, we express the modular layer-support generating function as an exact infinite product $\prod_{t \ge 0} P_{p,\alpha}(q^{p^t})$ and the exact fractal dimension as $D_{\alpha,p} = \log_p K(p,\alpha)$ for every prime $p$ and every $\alpha \in \mathbb{Z}$. We explain via borrow-free digit disjointness why $p \in \{2,3\}$ are $\alpha$-invariant whereas $p = 5$ is the exact threshold of intra-digit cancellation, prove $N_{2,5}(n) = N_{3,5}(n)$ for all $n \ge 0$, and classify $K(p,\alpha)$ for $p \in \{2,3,5,7,11\}$.
+\end{enumerate}
+
+\noindent\textbf{Epistemic taxonomy.} Every claim is labeled \textbf{[THEOREM]} (proved analytically and cross-checked symbolically via \texttt{SymPy}), \textbf{[COMPUTATIONAL]} (verified using arbitrary-precision exact integer, rational, or modular arithmetic up to an explicit horizon), or \textbf{[CONJECTURE]} (a falsifiable pattern supported by exact numerical evidence).
+
+% ============================================================================
+\section{Definitions and Exact Formulation}
+\label{sec:defs}
+
+Let $V_\alpha(i,j,k)$ be defined by \eqref{eq:recurrence} for $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ with layer index $n = i+j+k$. We track four distinct observables:
+\begin{align}
+S_\alpha(n) &= \sum_{\substack{i,j,k \ge 0 \\ i+j+k=n}} V_\alpha(i,j,k) && \text{(layer sum, 1D)}, \label{eq:obs_S} \\
+C_\alpha(m) &= V_\alpha(m,m,m) \quad (n = 3m) && \text{(central diagonal, 3D)}, \label{eq:obs_C} \\
+M_\alpha(n) &= \bigl|\{(i,j,k) \in \mathbb{Z}_{\ge 0}^3 : i+j+k=n,\; V_\alpha(i,j,k) < 0\}\bigr| && \text{(negative-node count)}, \label{eq:obs_M} \\
+N_{\alpha,p}(n) &= \bigl|\{(i,j,k) \in \mathbb{Z}_{\ge 0}^3 : i+j+k=n,\; V_\alpha(i,j,k) \not\equiv 0 \pmod p\}\bigr| && \text{(modular support)}, \label{eq:obs_N}
+\end{align}
+together with the strictly non-decreasing cumulative simplex support $T_{\alpha,p}(N) = \sum_{n=0}^{N} N_{\alpha,p}(n)$ and the coordinate-cube support $Q_{\alpha,p}(L) = |\{(i,j,k) \in \{0,\dots,L-1\}^3 : V_\alpha(i,j,k) \not\equiv 0 \pmod p\}|$.
+
+\begin{proposition}[Alternating Multinomial Expansion and Layer-Sum Reduction — {[THEOREM]}]
+\label{prop:explicit}
+For every $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ with $n = i+j+k$,
+\begin{equation}
+\label{eq:explicit_sum}
+V_\alpha(i,j,k) = \sum_{r=0}^{\min(i,j,k)} (-\alpha)^r \frac{(n-2r)!}{r!\,(i-r)!\,(j-r)!\,(k-r)!}
+= \sum_{r=0}^{\min(i,j,k)} (-\alpha)^r \binom{n-2r}{r,\, i-r,\, j-r,\, k-r},
+\end{equation}
+and $V_\alpha$ is invariant under the symmetric group $S_3$ acting on $(i,j,k)$. Moreover, the layer sum satisfies the linear recurrence $S_\alpha(n) = 3 S_\alpha(n-1) - \alpha S_\alpha(n-3)$ for $n \ge 3$ ($S_\alpha(0)=1, S_\alpha(1)=3, S_\alpha(2)=9$), with univariate generating function $\sum_{n \ge 0} S_\alpha(n) t^n = G_\alpha(t,t,t) = (1 - 3t + \alpha t^3)^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Expanding $(1 - (e_1 - \alpha e_3))^{-1} = \sum_{M \ge 0} \sum_{r=0}^M \binom{M}{r}(-\alpha)^r e_3^r e_1^{M-r}$ with $e_1 = x+y+z$ and $e_3 = xyz$, the monomial $x^i y^j z^k$ forces $M - r = n - 3r$, hence $M = n - 2r$; multiplying $\binom{n-2r}{r}$ by $\frac{(n-3r)!}{(i-r)!(j-r)!(k-r)!}$ gives \eqref{eq:explicit_sum}, which is manifestly $S_3$-symmetric. Summing \eqref{eq:recurrence} over $i+j+k=n \ge 3$ maps the three shifted terms bijectively to $3S_\alpha(n-1)$ and the interior nodes ($i,j,k \ge 1$) to $-\alpha S_\alpha(n-3)$.
+\end{proof}
+
+At $\alpha = 0$, Proposition~\ref{prop:explicit} recovers $S_0(n) = 3^n$, $C_0(m) = (3m)!/(m!)^3$ (\texttt{A006480}), and by Lucas's theorem \cite{fine1947binomial} with base-$p$ expansion $n = \sum_{t \ge 0} n_t p^t$:
+\begin{equation}
+\label{eq:kummer_baseline}
+N_{0,p}(n) = \prod_{t \ge 0} \binom{n_t + 2}{2}, \qquad
+T_{0,p}(p^k - 1) = \binom{p+2}{3}^k, \qquad
+D_{0,p} = \frac{\log \binom{p+2}{3}}{\log p}.
+\end{equation}
+
+% ============================================================================
+\section{Axis I: Critical Phase Transition at $\alpha_c = 4$, Franel Diagonal, and Sign Nucleation}
+\label{sec:phase}
+
+\subsection{Dimensional Bifurcation and Supercritical Complex Dominance}
+
+\begin{theorem}[Dimensional Bifurcation and Complex-Root Dominance — {[THEOREM]}]
+\label{thm:bifurcation}
+For any dimension $d \ge 2$, consider the $d$-dimensional layer-sum denominator $P_{d,\alpha}(t) = 1 - d\,t + \alpha t^d$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+    \item $P_{d,\alpha}(t)$ admits a positive real multiple root if and only if $\alpha = \alpha_c(d) = (d-1)^{d-1}$, in which case $t_c = (d-1)^{-1}$ is a double root ($P'_{d,\alpha_c}(t_c)=0$, $P''_{d,\alpha_c}(t_c) = d(d-1)^2 \neq 0$).
+    \item For $d=3$ ($\alpha_c = 4$): when $0 < \alpha < 4$, $P_{3,\alpha}(t)$ has three distinct real roots with a unique smallest-modulus simple positive root $t_1 \in (1/3, 1/2)$ (at $\alpha = 0$, $P_{3,0}(t) = 1 - 3t$ is linear with root $t_1 = 1/3$), so $S_\alpha(n) > 0$ grows non-oscillatorily as $\Theta(t_1^{-n})$.
+    \item At $\alpha = 4$, $1 - 3t + 4t^3 = (1-2t)^2(1+t)$, yielding the exact closed form (\texttt{A045883}, shifted)
+    \begin{equation}
+    \label{eq:S4_closed}
+    S_4(n) = \frac{(3n+4)2^{n+1} + (-1)^n}{9} = \frac{2}{3}(n+1)2^n + \frac{2}{9}2^n + \frac{1}{9}(-1)^n > 0 \qquad (\forall n \ge 0).
+    \end{equation}
+    \item For every $\alpha > 4$, the roots of $1 - 3t + \alpha t^3 = 0$ consist of one negative real root $t_3 < 0$ and one complex conjugate pair $t_{1,2} = \rho e^{\pm i\theta}$ ($\rho > 0$, $\theta \in (0,\pi)$) obeying the exact Vieta identity
+    \begin{equation}
+    \label{eq:vieta_dominance}
+    t_3^2 = \rho^2 + \frac{3}{\alpha} > \rho^2 \qquad \text{and} \qquad 0 < \theta(\alpha) < \frac{\pi}{3}.
+    \end{equation}
+    Hence $|t_{1,2}| < |t_3|$ strictly for every $\alpha > 4$, forcing $S_\alpha(n)$ to change sign infinitely often with exponential envelope $\rho(\alpha)^{-n}$ and asymptotic oscillation frequency $\theta(\alpha)/\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $P'_{d,\alpha}(t) = -d + d\alpha t^{d-1} = 0$ gives $\alpha t^{d-1} = 1$; substituting into $P_{d,\alpha}(t) = 1 - (d-1)t = 0$ uniquely fixes $t_c = (d-1)^{-1}$ and $\alpha_c(d) = (d-1)^{d-1}$, with $P''_{d,\alpha_c}(t_c) = d(d-1)^2 \neq 0$.
+(b)--(c) For $d=3$ and $\alpha > 0$, $P_{3,\alpha}(t)$ attains its positive local minimum $1 - 2/\sqrt{\alpha}$ at $t = 1/\sqrt{\alpha}$, yielding two positive real roots and one negative real root for $0 < \alpha < 4$ and a double root at $t_c = 1/2$ for $\alpha = 4$. Partial fractions of $(1-2t)^{-2}(1+t)^{-1} = \frac{2/3}{(1-2t)^2} + \frac{2/9}{1-2t} + \frac{1/9}{1+t}$ yield \eqref{eq:S4_closed}.
+(d) For $\alpha > 4$, $P_{3,\alpha}(t) > 0$ on $[0,\infty)$ leaves one negative real root $t_3$ and a conjugate pair $t_{1,2} = \rho e^{\pm i\theta}$. By Vieta's formulas on $t^3 - \frac{3}{\alpha}t + \frac{1}{\alpha} = 0$: $t_1+t_2+t_3 = 0 \implies t_3 = -2\rho\cos\theta$ ($\cos\theta > 0$), and $t_1t_2 + t_3(t_1+t_2) = -3/\alpha \implies \rho^2 - t_3^2 = -3/\alpha$, giving $t_3^2 = \rho^2 + 3/\alpha > \rho^2$. Thus $4\rho^2\cos^2\theta = t_3^2 > \rho^2 \implies \cos\theta > 1/2 \implies 0 < \theta < \pi/3$. By singularity analysis \cite{flajolet2009analytic}, $S_\alpha(n) = 2|c|\rho^{-n}\cos(n\theta - \phi) + O(|t_3|^{-n})$ with $|c| > 0$, forcing infinitely many sign changes.
+\end{proof}
+
+\subsection{Lorentzian Cone Point, MacMahon Representation, and Franel Diagonal}
+
+\begin{theorem}[Lorentzian Cone Point and MacMahon--Franel Connection — {[THEOREM]}]
+\label{thm:cone_franel}
+Let $H(x,y,z) = 1 - (x+y+z) + 4xyz$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+    \item The singular variety $\{H = 0\}$ has an isolated critical point at $\mathbf{x}_c = (1/2, 1/2, 1/2)$ where $H(\mathbf{x}_c) = 0$, $\nabla H(\mathbf{x}_c) = \mathbf{0}$, and $\operatorname{Hess}(H)|_{\mathbf{x}_c} = 2(J_3 - I_3)$ has exact eigenvalues $\{4, -2, -2\}$, i.e., non-degenerate Lorentzian signature $(1,2)$ (a quadratic cone point in ACSV \cite{baryshnikov2011quadratic,pemantle2013acsv}).
+    \item For the $3 \times 3$ matrix $M = \bigl(\begin{smallmatrix}1 & 1 & -1 \\ 1 & 1 & 1 \\ -1 & 1 & 1\end{smallmatrix}\bigr)$ and $X = \operatorname{diag}(x,y,z)$, we have $\det(I - XM) = H(x,y,z)$ identically. By MacMahon's Master Theorem,
+    \begin{equation}
+    \label{eq:macmahon}
+    V_4(i,j,k) = [x^i y^j z^k]\,(x+y-z)^i (x+y+z)^j (-x+y+z)^k \qquad (\forall i,j,k \ge 0).
+    \end{equation}
+    \item The central diagonal $C_4(m) = V_4(m,m,m)$ coincides with the Franel numbers $F_m = \sum_{k=0}^m \binom{m}{k}^3$ (\texttt{A000172}) \cite{straub2008szego}, obeying $(m+1)^2 F_{m+1} - (7m^2+7m+2)F_m - 8m^2 F_{m-1} = 0$ and
+    \begin{equation}
+    \label{eq:franel_asymp}
+    C_4(m) \sim c_\infty \, \frac{8^m}{m}, \qquad c_\infty = \frac{2}{\sqrt{3}\,\pi} \approx 0.3675526,
+    \end{equation}
+    matching the cone-point scaling $(t_c^{-3})^m m^{-1} = 8^m m^{-1}$ and reducing the exponential base from $27$ ($\alpha=0$) to $8$ ($\alpha=4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $H_x = -1+4yz$, $H_y = -1+4xz$, $H_z = -1+4xy$ vanish simultaneously at $\mathbf{x}_c = (1/2,1/2,1/2)$ with $H(\mathbf{x}_c)=0$; the second derivatives satisfy $H_{xx}=H_{yy}=H_{zz}=0$ and $H_{xy}=H_{yz}=H_{zx}=2$, giving eigenvalues $\{4,-2,-2\}$.
+(b) Cofactor expansion of $I - XM$ yields $(1-x)(1-y-z) + x(-y+2yz) + x(-z+2yz) = 1 - (x+y+z) + 4xyz$, so MacMahon's Master Theorem gives \eqref{eq:macmahon}.
+(c) The diagonal identity $[x^m y^m z^m] G_4 = \sum_{k=0}^m \binom{m}{k}^3$ is classical \cite{gillis1983positivity,straub2008szego,bostan2015galois} (verified independently here through $m=20$). Applying Stirling's formula to $\binom{m}{m/2+u}^3 \sim (\frac{2}{\pi m})^{3/2} 8^m e^{-6u^2/m}$ and integrating $\int_{-\infty}^{\infty} e^{-6u^2/m}\,du = \sqrt{\pi m / 6}$ gives \eqref{eq:franel_asymp}.
+\end{proof}
+
+\begin{corollary}[Exact Positivity Interval for $d = 3$ in the GRZ Family — {[THEOREM]}]
+\label{cor:positivity_interval}
+For the $d=3$ GRZ generating function \eqref{eq:gf}, all Taylor coefficients satisfy $V_\alpha(i,j,k) \ge 0$ for every $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ if and only if $\alpha \le 4$.
+\end{corollary}
+
+\begin{proof}
+Writing $Q_\alpha(x,y,z) = Q_4(x,y,z) - (4-\alpha)xyz$ yields the formal expansion $G_\alpha = \sum_{k \ge 0} (4-\alpha)^k (xyz)^k G_4^{k+1}$. Since $G_4$ has non-negative Taylor coefficients \cite{gillis1983positivity,straub2008szego,kauers2008experiments}, every $\alpha \le 4$ produces $V_\alpha(i,j,k) \ge 0$ everywhere. Conversely, for every $\alpha > 4$, Theorem~\ref{thm:bifurcation}(d) forces $S_\alpha(n) < 0$ for infinitely many $n$, so negative entries $V_\alpha(i,j,k) < 0$ necessarily exist.
+\end{proof}
+
+\subsection{Empirical Envelope Scaling and Supercritical Sign Nucleation}
+
+Figure~\ref{fig:phase} displays the exact integer layer sums ($n \le 60$) and the cusp bifurcation at $\alpha_c = 4$. Comparing $\max_{51 \le n \le 60} |S_\alpha(n)|^{1/n}$ against $1/|t_{\min}(\alpha)|$ yields relative deviations of $\ValHOneEnvelopeRelErrPctAlphaZero\%$ ($\alpha=0$), $\ValHOneEnvelopeRelErrPctAlphaTwo\%$ ($\alpha=2$), $\ValHOneEnvelopeRelErrPctAlphaThree\%$ ($\alpha=3$), $\ValHOneEnvelopeRelErrPctAlphaFive\%$ ($\alpha=5$), and $\ValHOneEnvelopeRelErrPctAlphaSix\%$ ($\alpha=6$). At the double pole $\alpha = 4$, the finite-size $n$-th root sits $\ValHOneEnvelopeRelErrPctAlphaFour\%$ above $2$ due to the linear prefactor $\frac{2}{3}n$ in \eqref{eq:S4_closed}, since $(\frac{2}{3}n)^{1/n} \approx 1.072$ at $n \in [51,60]$, while $S_4(n)$ itself matches \eqref{eq:S4_closed} with zero integer discrepancy.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_phase_transition.pdf}
+    \caption{\textbf{Spectral phase transition of $S_\alpha(n)$ at $\alpha_c = 4$ ([COMPUTATIONAL], $n \le 60$).} (a) $\log_{10}(|S_\alpha(n)|+1)$ for $\alpha \in \{0,2,3,4,5,6\}$; crosses ($\times$) mark exact sign-change transitions (occurring only for $\alpha > 4$). (b) Dominant rate $1/|t_{\min}(\alpha)|$ (solid red, left axis) and oscillation frequency $\theta(\alpha)/\pi$ (dashed blue, right axis) across $\alpha \in [0,8]$, showing the continuous square-root cusp bifurcation at $\alpha_c = 4$.}
+    \label{fig:phase}
+\end{figure}
+
+For $\alpha \in \{-1,0,1,2,3,4\}$, exact computation confirms $M_\alpha(n) = 0$ through $n = 60$, providing an independent computational cross-check of the non-negativity already subsumed by Corollary~\ref{cor:positivity_interval}. Along the central diagonal, $c_m = m \cdot C_4(m)/8^m$ converges monotonically to $c_\infty = 2/(\sqrt{3}\pi)$ with $c_{20}/c_\infty = \ValHTwoFranelCTwoZeroOverCinf$ and relative variation $\ValHTwoFranelRelVariationMOneFourTwoZero$ ($0.72\%$) on $m \in [14,20]$ (Figure~\ref{fig:franel_nuc}a).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_critical_franel_nucleation.pdf}
+    \caption{\textbf{Critical Franel diagonal convergence and supercritical sign nucleation ([COMPUTATIONAL]).} (a) Linear-scale convergence of $c_m = m \cdot C_4(m)/8^m$ ($m=1,\dots,20$) to $c_\infty = 2/(\sqrt{3}\pi) \approx 0.3676$ ($c_{20}/c_\infty = \ValHTwoFranelCTwoZeroOverCinf$). (b) Exact negative-node count $M_\alpha(n)$ per layer ($n \le 60$) for $\alpha \in \{4.1, 4.5, 5, 6\}$.}
+    \label{fig:franel_nuc}
+\end{figure}
+
+For $\alpha > 4$, negative entries nucleate at a finite first layer $n_{\mathrm{neg}}(\alpha)$ (Figure~\ref{fig:franel_nuc}b). Table~\ref{tab:nucleation} and Figure~\ref{fig:slices}(d) report an exact rational (\texttt{fractions.Fraction}) early-exit sweep over nine values down to $\varepsilon = \alpha - 4 = 0.005$: as $\varepsilon$ decreases by a factor of $400$, $n_{\mathrm{neg}}(\alpha)$ increases from $5$ to $77$, alternating between on-axis and off-axis onset, while the scaled product $n_{\mathrm{neg}}(\alpha)\sqrt{\alpha - 4}$ oscillates in the narrow band $[5.37, 5.44]$ due to integer rounding of $n_{\mathrm{neg}}(\alpha)$. Notice that if one applies the quarter-period heuristic $n\theta(\alpha) = \pi/2$ to the 1D root angle $\theta(\alpha) \sim \sqrt{(\alpha-4)/12}$, one obtains $n\sqrt{\alpha-4} = \frac{\pi}{2}\sqrt{12} = \pi\sqrt{3} \approx 5.4414$; at $\varepsilon = 0.005$, $77\sqrt{0.005} = 5.4447$ matches $\pi\sqrt{3}$ within $\pm 1$ integer rounding of $n_{\mathrm{neg}}$.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Exact rational sign-nucleation onset $n_{\mathrm{neg}}(\alpha)$ as $\alpha \to 4^+$ ([COMPUTATIONAL]).} First layer $n$ with $M_\alpha(n) > 0$, count $M_\alpha(n_{\mathrm{neg}})$, scaled product $n_{\mathrm{neg}}\sqrt{\alpha-4}$, and whether onset occurs on the central diagonal $i=j=k$.}
+\label{tab:nucleation}
+\footnotesize
+\begin{tabular}{@{}c c c c c c@{}}
+\toprule
+$\alpha$ & $\varepsilon = \alpha - 4$ & $n_{\mathrm{neg}}(\alpha)$ & $M_\alpha(n_{\mathrm{neg}})$ & $n_{\mathrm{neg}}\sqrt{\varepsilon}$ & On-axis onset? \\
+\midrule
+$6$       & $2.0$   & \ValHTwoNucleationNnegAlphaSixZero   & $3$  & $7.0711$ & No  \\
+$5$       & $1.0$   & \ValHTwoNucleationNnegAlphaFiveZero  & $1$  & $6.0000$ & Yes \\
+$9/2$     & $0.5$   & \ValHTwoNucleationNnegAlphaFourFive  & $3$  & $5.6569$ & No  \\
+$21/5$    & $0.2$   & $12$                                 & $7$  & $5.3666$ & Yes \\
+$41/10$   & $0.1$   & \ValHTwoNucleationNnegAlphaFourOne   & $6$  & $5.3759$ & No  \\
+$81/20$   & $0.05$  & $24$                                 & $7$  & $5.3666$ & Yes \\
+$201/50$  & $0.02$  & $38$                                 & $12$ & $5.3740$ & No  \\
+$401/100$ & $0.01$  & $54$                                 & $19$ & $5.4000$ & Yes \\
+$801/200$ & $0.005$ & $77$                                 & $48$ & $5.4447$ & No  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conjecture}[Inverse-Square-Root Nucleation Scaling — {[CONJECTURE]}]
+\label{conj:nucleation}
+Let $n_{\mathrm{neg}}(\alpha) = \min\{n \ge 0 : M_\alpha(n) > 0\}$ for $\alpha > 4$. Motivated by the exact rational sweep in Table~\ref{tab:nucleation} and the quarter-period heuristic above (noting that $\theta(\alpha)$ governs the 1D layer sums $S_\alpha(n)$ rather than individual 3D lattice nodes), we conjecture that
+\[
+\lim_{\alpha \to 4^+} n_{\mathrm{neg}}(\alpha)\sqrt{\alpha - 4} = \pi\sqrt{3} \approx 5.4414.
+\]
+\end{conjecture}
+
+\FloatBarrier
+% ============================================================================
+\section{Axis II: Complete Modular Classification via the Full Lucas Property}
+\label{sec:modular}
+
+\subsection{Full Lucas Congruence for Every Prime $p$}
+
+As a direct specialization of the Lucas-congruence framework for rational generating functions of Rowland and Yassawi \cite{rowland2015congruences} to $Q(x,y,z) = 1 - (x+y+z) + \alpha xyz$, the array $V_\alpha$ satisfies an exact digit factorization for \emph{every} prime $p$ and \emph{every} integer $\alpha$.
+
+\begin{theorem}[Full Lucas Property and Exact Modular Fractal Dimension — {[THEOREM]}]
+\label{thm:full_lucas}
+Let $p$ be any prime and $\alpha \in \mathbb{Z}$. Write $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ in base $p$ as $i = \sum_{t \ge 0} i_t p^t$, $j = \sum_{t \ge 0} j_t p^t$, $k = \sum_{t \ge 0} k_t p^t$ with $i_t, j_t, k_t \in \{0,\dots,p-1\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+    \item \textbf{Pointwise Lucas congruence (via \cite{rowland2015congruences}):}
+    \begin{equation}
+    \label{eq:full_lucas}
+    V_\alpha(i,j,k) \equiv \prod_{t \ge 0} V_\alpha(i_t, j_t, k_t) \pmod p.
+    \end{equation}
+    \item \textbf{Exact infinite-product layer-support generating function:} Define the fundamental digit-cube support set $\mathcal{A}_{p,\alpha} = \{(a,b,c) \in \{0,\dots,p-1\}^3 : V_\alpha(a,b,c) \not\equiv 0 \pmod p\}$, its cardinality $K(p,\alpha) = |\mathcal{A}_{p,\alpha}|$, and its layer polynomial
+    \begin{equation}
+    \label{eq:digit_poly}
+    P_{p,\alpha}(q) = \sum_{(a,b,c) \in \mathcal{A}_{p,\alpha}} q^{a+b+c}.
+    \end{equation}
+    Then
+    \begin{equation}
+    \label{eq:inf_prod_general}
+    \sum_{n=0}^{\infty} N_{\alpha,p}(n)\, q^n = \prod_{t=0}^{\infty} P_{p,\alpha}\bigl(q^{p^t}\bigr).
+    \end{equation}
+    \item \textbf{Exact fractal dimension:} On the coordinate cube $\{0,\dots,p^k-1\}^3$, $Q_{\alpha,p}(p^k) = K(p,\alpha)^k$ identically, establishing the exact Hausdorff / box-counting dimension
+    \begin{equation}
+    \label{eq:exact_dim_general}
+    D_{\alpha,p} = \frac{\log K(p,\alpha)}{\log p} \qquad (\forall \text{ prime } p,\; \forall \alpha \in \mathbb{Z}).
+    \end{equation}
+    Whenever $p \mid \alpha$, $V_\alpha \equiv V_0 \pmod p$ restores the Kummer--Lucas baseline $K(p,0) = \binom{p+2}{3}$ and $D_{\alpha,p} = D_{0,p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $Q(x,y,z) = 1 - (x+y+z) + \alpha xyz \in \mathbb{F}_p[x,y,z]$ has degree $1$ in each variable separately, $Q(x,y,z)^{p-1}$ has degree at most $p-1$ in each of $x, y, z$. By the Frobenius endomorphism in characteristic $p$ together with Fermat's Little Theorem ($\alpha^p \equiv \alpha \pmod p$), $Q(x,y,z)^p \equiv Q(x^p, y^p, z^p) \pmod p$, so in $\mathbb{F}_p[[x,y,z]]$:
+\[
+G_\alpha(x,y,z) = \frac{1}{Q(x,y,z)} = \frac{Q(x,y,z)^{p-1}}{Q(x,y,z)^p} \equiv Q(x,y,z)^{p-1}\, G_\alpha(x^p, y^p, z^p) \pmod p.
+\]
+Because every monomial $x^{i_0} y^{j_0} z^{k_0}$ in $Q(x,y,z)^{p-1}$ satisfies $0 \le i_0, j_0, k_0 \le p-1$, writing $(i,j,k) = (i_0, j_0, k_0) + p(i', j', k')$ yields a unique coefficient factorization:
+\[
+V_\alpha(i,j,k) \equiv \bigl([x^{i_0} y^{j_0} z^{k_0}] Q(x,y,z)^{p-1}\bigr)\, V_\alpha(i',j',k') \pmod p.
+\]
+Evaluating at $(i',j',k') = (0,0,0)$ shows $[x^{i_0} y^{j_0} z^{k_0}] Q^{p-1} \equiv V_\alpha(i_0, j_0, k_0) \pmod p$ for all $0 \le i_0, j_0, k_0 \le p-1$. Induction on the base-$p$ digits proves \eqref{eq:full_lucas}.
+(b)--(c) Since $\mathbb{F}_p$ is a field, \eqref{eq:full_lucas} implies $V_\alpha(i,j,k) \not\equiv 0 \pmod p$ iff $(i_t, j_t, k_t) \in \mathcal{A}_{p,\alpha}$ for every $t \ge 0$. Summing $q^{i+j+k} = \prod_{t \ge 0} q^{(i_t+j_t+k_t)p^t}$ over all allowed digit sequences yields \eqref{eq:inf_prod_general}, and setting $q = 1$ over $t \in \{0,\dots,k-1\}$ gives $Q_{\alpha,p}(p^k) = K(p,\alpha)^k$ and \eqref{eq:exact_dim_general}.
+\end{proof}
+
+\subsection{Why $p \in \{2,3\}$ Are $\alpha$-Invariant While $p \ge 5$ Splits}
+
+Theorem~\ref{thm:full_lucas} reduces the entire modular fractal geometry of $V_\alpha$ to the finite digit cube $\{0,\dots,p-1\}^3$. Analyzing \eqref{eq:explicit_sum} on this cube explains the sharp dichotomy between $p \in \{2,3\}$ and $p \ge 5$.
+
+\begin{theorem}[Borrow-Free Digit Disjointness for $p \in \{2,3\}$ and Threshold $p \ge 5$ — {[THEOREM]}]
+\label{thm:disjoint_threshold}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+    \item For $p \in \{2,3\}$ and every $(a,b,c) \in \{0,\dots,p-1\}^3$, at most one index $r \in \{0,\dots,\min(a,b,c)\}$ in \eqref{eq:explicit_sum} is non-zero modulo $p$. Consequently, $\mathcal{A}_{p,\alpha}$ is strictly independent of $\alpha \in \mathbb{F}_p^\times$, with
+    \begin{align}
+    P_{2,\alpha}(q) &= 1 + 3q + q^3, \qquad K(2,\alpha) = 5, \qquad D_{\alpha,2} = \log_2 5 \approx \ValLucasDExactPTwoAlphaOne, \label{eq:P2} \\
+    P_{3,\alpha}(q) &= 1 + 3q + 6q^2 + q^3 + 3q^4 + q^6, \qquad K(3,\alpha) = 15, \qquad D_{\alpha,3} = \log_3 15 \approx \ValLucasDExactPThreeAlphaOne. \label{eq:P3}
+    \end{align}
+    \item Conversely, two distinct indices $r_1 < r_2$ can both contribute non-zero terms modulo $p$ at a point $(a,b,c) \in \{0,\dots,p-1\}^3$ if and only if $3 \le p - 1$, i.e., $p \ge 5$. At $p = 5$, $(a,b,c) = (1,1,1)$ gives $V_\alpha(1,1,1) = 6 - \alpha \equiv 1 - \alpha \pmod 5$, which cancels at $\alpha \equiv 1 \pmod 5$ and breaks $\alpha$-invariance ($N_{1,5}(3) = 9 \neq 10 = N_{4,5}(3)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) On $\{0,\dots,p-1\}^3$, Kummer's criterion states that $\binom{a+b+c-2r}{r,\,a-r,\,b-r,\,c-r} \not\equiv 0 \pmod p$ iff $r + (a-r) + (b-r) + (c-r) = a+b+c-2r \le p-1$ with $r \le \min(a,b,c)$. For $p = 2$, $r=0$ requires $a+b+c \le 1$ (4 triples) and $r=1$ forces $(1,1,1)$ (1 triple), giving \eqref{eq:P2}. For $p = 3$, $r=0$ requires $a+b+c \le 2$ (10 triples), $r=1$ forces $a,b,c \ge 1$ and $a+b+c \le 4$ (the 4 triples $(1,1,1)$ and permutations of $(1,1,2)$), and $r=2$ forces $(2,2,2)$ (1 triple), giving \eqref{eq:P3}. Because the subsets for distinct $r$ have disjoint coordinate sums, at most one summand in \eqref{eq:explicit_sum} survives $\pmod p$, making non-vanishing independent of $\alpha \in \mathbb{F}_p^\times$.
+(b) Both $r=0$ and $r=1$ survive at $(1,1,1)$ iff $1+1+1 \le p-1 \iff p \ge 5$, where $V_\alpha(1,1,1) = 6-\alpha$ vanishes precisely when $\alpha \equiv 1 \pmod 5$.
+\end{proof}
+
+\subsection{Classification for $p \in \{2,3,5,7,11\}$ and Exact $p=5$ Equivalence}
+
+Evaluating the fundamental cube $\{0,\dots,p-1\}^3$ exactly for $p \in \{2,3,5,7,11\}$ produces the complete classification in Table~\ref{tab:lucas} and establishes the following structural result.
+
+\begin{proposition}[Exact Equivalence Modulo $5$ and Iso-Dimensional Splitting for $p \ge 7$ — {[THEOREM]}]
+\label{prop:p5_equiv}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+    \item Modulo $p = 5$, the fundamental digit counts are $K(5,\alpha) = \ValLucasKPFiveAlphaZero, \ValLucasKPFiveAlphaOne, \ValLucasKPFiveAlphaTwo, \ValLucasKPFiveAlphaThree, \ValLucasKPFiveAlphaFour$ for $\alpha = 0, 1, 2, 3, 4$, respectively. Moreover, the layer polynomials $P_{5,2}(q)$ and $P_{5,3}(q)$ are identically equal on $\{0,\dots,4\}^3$; by Theorem~\ref{thm:full_lucas}(b),
+    \[
+    N_{2,5}(n) = N_{3,5}(n) \qquad \text{for every } n \ge 0,
+    \]
+    with exact fractal dimension $D_{2,5} = D_{3,5} = \log_5 65 \approx \ValLucasDExactPFiveAlphaTwo$.
+    \item For $p = 7$ and $p = 11$, all non-zero residues $\alpha \in \mathbb{F}_p^\times$ yield pairwise \emph{distinct} layer polynomials $P_{p,\alpha}(q)$ (hence distinct sequences $N_{\alpha,p}(n)$), yet several pairs share the exact same cardinality $K(p,\alpha)$ and therefore the same fractal dimension: $K(7,1)=K(7,4)=\ValLucasKPSevenAlphaOne$, $K(7,2)=K(7,3)=\ValLucasKPSevenAlphaTwo$, and $K(11,1)=K(11,5)=\ValLucasKPOneOneAlphaOne$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct finite verification over the $5^3 = 125$, $7^3 = 343$, and $11^3 = 1331$ triples of $\{0,\dots,p-1\}^3$ (automated in \texttt{test\_exact\_lucas\_digit\_counts\_and\_p5\_equivalence}) confirms $P_{5,2}(q) = P_{5,3}(q)$ identically and computes every $K(p,\alpha)$ and equivalence class reported in Table~\ref{tab:lucas}. Applying Theorem~\ref{thm:full_lucas}(b)--(c) completes the proof.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete Lucas classification of $K(p,\alpha)$ and exact fractal dimension $D_{\alpha,p} = \log_p K(p,\alpha)$ for $p \in \{2,3,5,7,11\}$ ([THEOREM] / [COMPUTATIONAL]).} Empirical simplex regression $\hat{D}_{\mathrm{OLS}}$ ($N \in [16,256]$) and step estimator $D_{\mathrm{step}}$ are shown for $p \le 7$, $\alpha \le 4$.}
+\label{tab:lucas}
+\footnotesize
+\begin{tabular}{@{}c c c c c c l@{}}
+\toprule
+$p$ & $\alpha \bmod p$ & $K(p,\alpha)$ & Exact $D_{\alpha,p} = \log_p K$ & $\hat{D}_{\mathrm{OLS}}$ & $D_{\mathrm{step}}$ & Structural Class \\
+\midrule
+$2$ & $0$ & \ValLucasKPTwoAlphaZero & \ValLucasDExactPTwoAlphaZero & \ValHThreeDimensionsAlphaZeroPTwoDHatOls & \ValHThreeDimensionsAlphaZeroPTwoDStep & Classical ($\log_2 4$) \\
+$2$ & $1$ & \ValLucasKPTwoAlphaOne  & \ValLucasDExactPTwoAlphaOne  & \ValHThreeDimensionsAlphaOnePTwoDHatOls  & \ValHThreeDimensionsAlphaOnePTwoDStep  & Borrow-free ($\log_2 5$) \\
+\midrule
+$3$ & $0$ & \ValLucasKPThreeAlphaZero & \ValLucasDExactPThreeAlphaZero & \ValHThreeDimensionsAlphaZeroPThreeDHatOls & \ValHThreeDimensionsAlphaZeroPThreeDStep & Classical ($\log_3 10$) \\
+$3$ & $1, 2$ & \ValLucasKPThreeAlphaOne & \ValLucasDExactPThreeAlphaOne & \ValHThreeDimensionsAlphaOnePThreeDHatOls & \ValHThreeDimensionsAlphaOnePThreeDStep & $\alpha$-invariant ($P_{3,1}=P_{3,2}$, $\log_3 15$) \\
+\midrule
+$5$ & $0$ & \ValLucasKPFiveAlphaZero  & \ValLucasDExactPFiveAlphaZero  & \ValHThreeDimensionsAlphaZeroPFiveDHatOls  & \ValHThreeDimensionsAlphaZeroPFiveDStep  & Classical ($\log_5 35$) \\
+$5$ & $1$ & \ValLucasKPFiveAlphaOne   & \ValLucasDExactPFiveAlphaOne   & \ValHThreeDimensionsAlphaOnePFiveDHatOls   & \ValHThreeDimensionsAlphaOnePFiveDStep   & Cancellation at $(1,1,1)$ ($\log_5 61$) \\
+$5$ & $2, 3$ & \ValLucasKPFiveAlphaTwo & \ValLucasDExactPFiveAlphaTwo  & \ValHThreeDimensionsAlphaTwoPFiveDHatOls   & \ValHThreeDimensionsAlphaTwoPFiveDStep   & Exact pair: $P_{5,2}=P_{5,3}$ ($\log_5 65$) \\
+$5$ & $4$ & \ValLucasKPFiveAlphaFour  & \ValLucasDExactPFiveAlphaFour  & \ValHThreeDimensionsAlphaFourPFiveDHatOls  & \ValHThreeDimensionsAlphaFourPFiveDStep  & Distinct branch ($\log_5 64$) \\
+\midrule
+$7$ & $0$ & \ValLucasKPSevenAlphaZero & \ValLucasDExactPSevenAlphaZero & \ValHThreeDimensionsAlphaZeroPSevenDHatOls & \ValHThreeDimensionsAlphaZeroPSevenDStep & Classical ($\log_7 84$) \\
+$7$ & $1$ & \ValLucasKPSevenAlphaOne & \ValLucasDExactPSevenAlphaOne & \ValHThreeDimensionsAlphaOnePSevenDHatOls & \ValHThreeDimensionsAlphaOnePSevenDStep & Iso-dimensional with $\alpha=4$ ($P_{7,1} \neq P_{7,4}$) \\
+$7$ & $2$ & \ValLucasKPSevenAlphaTwo & \ValLucasDExactPSevenAlphaTwo & \ValHThreeDimensionsAlphaTwoPSevenDHatOls & \ValHThreeDimensionsAlphaTwoPSevenDStep & Iso-dimensional with $\alpha=3$ ($P_{7,2} \neq P_{7,3}$) \\
+$7$ & $3$ & \ValLucasKPSevenAlphaThree & \ValLucasDExactPSevenAlphaThree & \ValHThreeDimensionsAlphaThreePSevenDHatOls & \ValHThreeDimensionsAlphaThreePSevenDStep & Iso-dimensional with $\alpha=2$ ($P_{7,3} \neq P_{7,2}$) \\
+$7$ & $4$ & \ValLucasKPSevenAlphaFour & \ValLucasDExactPSevenAlphaFour & \ValHThreeDimensionsAlphaFourPSevenDHatOls & \ValHThreeDimensionsAlphaFourPSevenDStep & Iso-dimensional with $\alpha=1$ ($P_{7,4} \neq P_{7,1}$) \\
+$7$ & $5$ & \ValLucasKPSevenAlphaFive & \ValLucasDExactPSevenAlphaFive & — & — & Distinct ($\log_7 166$) \\
+$7$ & $6$ & \ValLucasKPSevenAlphaSix  & \ValLucasDExactPSevenAlphaSix  & — & — & Distinct ($\log_7 165$) \\
+\midrule
+$11$ & $0$ & \ValLucasKPOneOneAlphaZero & \ValLucasDExactPOneOneAlphaZero & — & — & Classical ($\log_{11} 286$) \\
+$11$ & $1 \dots 10$ & $\ValLucasKPOneOneAlphaSix\text{--}\ValLucasKPOneOneAlphaNine$ & $\ValLucasDExactPOneOneAlphaSix\text{--}\ValLucasDExactPOneOneAlphaNine$ & — & — & All $P_{11,\alpha}$ distinct; $K(11,1)=K(11,5)=\ValLucasKPOneOneAlphaOne$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Simplex Convergence via Exact Digit-Carry DP — {[COMPUTATIONAL]}]
+\label{rem:simplex_prefactor}
+On the coordinate cube $\{0,\dots,p^k-1\}^3$, $Q_{\alpha,p}(p^k) = K(p,\alpha)^k$ holds with unit prefactor. On the simplex $i+j+k \le p^k - 1$, triples in $\mathcal{A}_{p,\alpha}$ with $a+b+c > p-1$ spill across the hyperplane $i+j+k = p^k - 1$, so at small $N \le 256$ the direct regression $\hat{D}_{\mathrm{OLS}}$ and low-$k$ $D_{\mathrm{step}}$ sit slightly below $\log_p K(p,\alpha)$ (Figure~\ref{fig:modular}). Exploiting the Lucas product \eqref{eq:inf_prod_general}, $T_{\alpha,p}(p^k - 1)$ can be computed \emph{exactly} for arbitrary $k$ via a 3-state base-$p$ carry dynamic program ($u_t \in \{0,1,2\}$, transition $u_{t+1} = \lfloor (u_t + s_t)/p \rfloor$ weighted by $[q^{s_t}]P_{p,\alpha}(q)$). At $k = 12$, the exact step ratio $D_{\mathrm{step}}(k=12) = \log_p(T_{\alpha,p}(p^{12}-1)/T_{\alpha,p}(p^{11}-1))$ converges directly to $\log_p K(p,\alpha)$ (matching to all four decimal places for $p \in \{3,5,7\}$ and within $0.006$ at $p=2$): $\ValDigitDpKOneTwoPTwoAlphaOneDstep$ ($p=2,\alpha=1$, $\kappa \approx \ValDigitDpKOneTwoPTwoAlphaOneKappa$), $\ValDigitDpKOneTwoPThreeAlphaOneDstep$ ($p=3,\alpha=1$, $\kappa \approx \ValDigitDpKOneTwoPThreeAlphaOneKappa$), $\ValDigitDpKOneTwoPFiveAlphaOneDstep$ ($p=5,\alpha=1$, $\kappa \approx \ValDigitDpKOneTwoPFiveAlphaOneKappa$), $\ValDigitDpKOneTwoPFiveAlphaTwoDstep$ ($p=5,\alpha=2$, $\kappa \approx \ValDigitDpKOneTwoPFiveAlphaTwoKappa$), $\ValDigitDpKOneTwoPSevenAlphaOneDstep$ ($p=7,\alpha=1$, $\kappa \approx \ValDigitDpKOneTwoPSevenAlphaOneKappa$), and $\ValDigitDpKOneTwoPSevenAlphaTwoDstep$ ($p=7,\alpha=2$, $\kappa \approx \ValDigitDpKOneTwoPSevenAlphaTwoKappa$), where $\kappa = T_{\alpha,p}(p^{12}-1)/K(p,\alpha)^{12} < 1$.
+\end{remark}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_modular_fractals.pdf}
+    \caption{\textbf{Modular cumulative scaling and exact Lucas dimensions ([COMPUTATIONAL] vs. [THEOREM]).} (a) Strictly monotonic log-log scaling of $T_{\alpha,p}(N)$ ($N \le 256$) for $p \in \{2,3\}$, running parallel to $\log_2 4, \log_2 5, \log_3 10, \log_3 15$. (b) Empirical $\hat{D}_{\mathrm{OLS}}$ bars ($N \in [16,256]$) overlaid with exact Lucas dimensions $D_{\alpha,p} = \log_p K(p,\alpha)$ (diamonds) for $p \in \{2,3,5,7\}$.}
+    \label{fig:modular}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_slices_and_nucleation.pdf}
+    \caption{\textbf{Modular triangular slices ($n=63 \pmod 2$) and supercritical sign-nucleation scaling ([COMPUTATIONAL]).} Top-left, top-right, bottom-left: non-zero nodes (red) on layer $n = 63 = 2^6 - 1 \pmod 2$ for $\alpha=0$ (classical Sierpi\'nski triangle, $3^6 = 729$ nodes), $\alpha=1$ (fractal void-filling with $D = \log_2 5$), and $\alpha=4$ (exact restoration since $4 \equiv 0 \pmod 2$). Bottom-right (d): exact rational scaling $n_{\mathrm{neg}}(\alpha)\sqrt{\alpha - 4}$ vs. $\alpha - 4$ (log axis) from Table~\ref{tab:nucleation}, oscillating in $[5.37, 5.44]$ near the quarter-period heuristic $\pi\sqrt{3} \approx 5.4414$.}
+    \label{fig:slices}
+\end{figure}
+
+\FloatBarrier
+% ============================================================================
+\section{OEIS Catalog and Computational Verification}
+\label{sec:oeis_verification}
+
+To map the integer sequences arising from \eqref{eq:gf} against existing combinatorial literature, Table~\ref{tab:oeis} records exact initial terms for $S_\alpha(n)$, $C_\alpha(m)$, $M_\alpha(n)$, and $N_{\alpha,p}(n)$ together with their current OEIS status (queried live against \texttt{oeis.org}). Subcritical and critical scalar sequences ($\alpha \in \{-1,\dots,4\}$) connect six established OEIS families culminating in the Franel numbers \texttt{A000172} at $\alpha = 4$, whereas supercritical sequences ($\alpha \ge 5$) and deformed modular support counts are currently uncatalogued in OEIS (noting that absence from OEIS is a catalog observation rather than a standalone proof of novelty).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{OEIS catalog of exact integer sequences from $G_\alpha(x,y,z)$ ([COMPUTATIONAL]).} All terms computed in exact arbitrary-precision integer or modular arithmetic.}
+\label{tab:oeis}
+\footnotesize
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Sequence} & \textbf{Initial Exact Terms} & \textbf{OEIS Entry} & \textbf{Established Interpretation / Notes} \\
+\midrule
+$S_{-1}(n)$ & $1, 3, 9, 28, 87, 270, 838, 2601$ & \texttt{A052541} & Expansion of $(1 - 3x - x^3)^{-1}$ \\
+$S_0(n)$ & $1, 3, 9, 27, 81, 243, 729, 2187$ & \texttt{A000244} & Powers of $3$ ($3^n$) \\
+$S_1(n)$ & $1, 3, 9, 26, 75, 216, 622, 1791$ & \texttt{A076264} & Ternary strings avoiding \texttt{012} \\
+$S_2(n)$ & $1, 3, 9, 25, 69, 189, 517, 1413$ & \texttt{A077846} & Expansion of $(1 - 3x + 2x^3)^{-1}$ \\
+$S_3(n)$ & $1, 3, 9, 24, 63, 162, 414, 1053$ & \texttt{A090400} & Expansion of $(1 - 3x + 3x^3)^{-1}$ \\
+$S_4(n)$ & $1, 3, 9, 23, 57, 135, 313, 711$ & \texttt{A045883} & Critical double root: $((3n+4)2^{n+1}+(-1)^n)/9$ \\
+$S_5(n)$ & $1, 3, 9, 22, 51, 108, 214, 387$ & Uncatalogued & Supercritical oscillatory ($\alpha=5$) \\
+$S_6(n)$ & $1, 3, 9, 21, 45, 81, 117, 81, -243$ & Uncatalogued & Supercritical oscillatory ($\alpha=6$) \\
+\midrule
+$C_{-1}(m)$ & $1, 7, 115, 2371, 54091, 1307377$ & \texttt{A081798} & $\sum_k \binom{m}{k}\binom{m+k}{k}\binom{m+2k}{k}$ \\
+$C_0(m)$ & $1, 6, 90, 1680, 34650, 756756$ & \texttt{A006480} & De Bruijn $S(3,m) = (3m)!/(m!)^3$ \\
+$C_1(m)$ & $1, 5, 67, 1109, 20251, 391355$ & \texttt{A124435} & Effective alignments of 3 sequences \\
+$C_2(m)$ & $1, 4, 46, 652, 10186, 168304$ & \texttt{A318109} & Alternating sum \eqref{eq:explicit_sum} at $\alpha=2$ \\
+$C_3(m)$ & $1, 3, 27, 303, 3771, 49653$ & \texttt{A318108} & Alternating sum \eqref{eq:explicit_sum} at $\alpha=3$ \\
+$C_4(m)$ & $1, 2, 10, 56, 346, 2252, 15184$ & \textbf{\texttt{A000172}} & \textbf{Franel numbers} $\sum_{k=0}^m \binom{m}{k}^3$ \\
+$C_5(m)$ & $1, 1, -5, -95, -725, -2369, 19531$ & Uncatalogued & Supercritical central diagonal ($\alpha=5$) \\
+$C_6(m)$ & $1, 0, -18, -156, -54, 11880, 112680$ & Uncatalogued & Supercritical central diagonal ($\alpha=6$) \\
+\midrule
+$M_5(n)$ & $0, 0, 0, 0, 0, 0, 1, 6, 12, 19$ & Uncatalogued & Negative-node layer count ($\alpha=5$, onset $n=6$) \\
+$M_6(n)$ & $0, 0, 0, 0, 0, 3, 7, 12, 18, 19$ & Uncatalogued & Negative-node layer count ($\alpha=6$, onset $n=5$) \\
+\midrule
+$N_{0,2}(n)$ & $1, 3, 3, 9, 3, 9, 9, 27$ & \texttt{A048883} & Kummer--Lucas baseline: $3^{\operatorname{popcount}_2(n)}$ \\
+$N_{1,2}(n)$ & $1, 3, 3, 10, 3, 12, 10, 33$ & Uncatalogued & Lucas product \eqref{eq:P2} ($D=\log_2 5$) \\
+$N_{0,3}(n)$ & $1, 3, 6, 3, 9, 18, 6, 18$ & Uncatalogued & Classical 3D Pascal $\pmod 3$ ($D=\log_3 10$) \\
+$N_{1,3}(n) \equiv N_{2,3}(n)$ & $1, 3, 6, 4, 12, 18, 10, 27$ & Uncatalogued & Lucas product \eqref{eq:P3} ($D=\log_3 15$) \\
+$N_{1,5}(n)$ & $1, 3, 6, 9, 12, 9, 19, 21$ & Uncatalogued & $K(5,1)=61$ ($D=\log_5 61$) \\
+$N_{4,5}(n)$ & $1, 3, 6, 10, 15, 9, 18, 21$ & Uncatalogued & $K(5,4)=64$ ($D=\log_5 64$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Computational verification.} All recurrences were evaluated in exact arbitrary-precision Python \texttt{int}, \texttt{fractions.Fraction}, or $\mathbb{F}_p$ arithmetic via an $O(n^2)$ sliding-window dynamic-programming engine, with floating-point arithmetic restricted strictly to post-hoc root finding and log-log regressions. Fourteen automated \texttt{pytest} tests verify Theorems~\ref{thm:bifurcation}--\ref{thm:disjoint_threshold} and Proposition~\ref{prop:p5_equiv} symbolically (\texttt{SymPy}) and pointwise (including the full Lucas congruence \eqref{eq:full_lucas} for all $p \in \{2,3,5,7,11\}$ and all $\alpha \in \mathbb{F}_p$). An independent recalculation script sharing no code with the core engine confirmed zero discrepancies across $656$ exact integers of $S_\alpha/C_\alpha$, $1{,}285$ cumulative modular entries ($N \le 256$) against direct polynomial expansions of \eqref{eq:P2}--\eqref{eq:P3}, and exact Kummer--Lucas checkpoints.
+
+% ============================================================================
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+Organizing $G_\alpha(x,y,z) = (1 - (x+y+z) + \alpha xyz)^{-1}$ around its real phase transition and its finite-field Lucas structure yields a coherent picture of both regimes. Over $\mathbb{Z}$ and $\mathbb{Q}$, $\alpha_c = 4$ marks simultaneously the 1D double-root bifurcation of $S_\alpha(n)$, the Lorentzian quadratic cone point of $\{H=0\}$, and the Franel diagonal \texttt{A000172} (captured cleanly by the MacMahon matrix $M$ in Theorem~\ref{thm:cone_franel}), beyond which sign nucleation activates with an inverse-square-root onset law. Over $\mathbb{F}_p$, the degree-$1$-per-variable structure of $Q$ implies the full Lucas congruence \eqref{eq:full_lucas} for every prime $p$, collapsing the asymptotic fractal dimension to $D_{\alpha,p} = \log_p K(p,\alpha)$ and reducing $N_{2,5}(n) = N_{3,5}(n)$ to a finite check on $\{0,\dots,4\}^3$.
+
+Three natural open problems emerge:
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em,itemsep=2pt]
+    \item \textbf{Analytical proof of Conjecture~\ref{conj:nucleation}:} Determine whether $\lim_{\alpha \to 4^+} n_{\mathrm{neg}}(\alpha)\sqrt{\alpha - 4} = \pi\sqrt{3} \approx 5.4414$ holds rigorously from the 3D ACSV saddle-point coalescence near $(1/2,1/2,1/2)$ \cite{baryshnikov2011quadratic,pemantle2013acsv}.
+    \item \textbf{Hidden symmetry behind equal-$K$ pairs and Cartier / Hasse--Witt connection:} Does an algebraic involution or Cartier / Hasse--Witt structure on the coefficients of $Q(x,y,z)^{p-1} \pmod p$ explain the equal-cardinality pairings observed across primes---specifically $\alpha = 2 \leftrightarrow 3 \pmod 5$ (where $P_{5,2} = P_{5,3}$ identically), $\alpha = 1 \leftrightarrow 4$ and $2 \leftrightarrow 3 \pmod 7$ (equal $K$, distinct $P_{7,\alpha}$), and $\alpha = 1 \leftrightarrow 5 \pmod{11}$ ($K = 640$)? Moreover, what is the asymptotic behavior of $\max_{\alpha \in \mathbb{F}_p^\times} K(p,\alpha)/p^3$ as $p \to \infty$?
+    \item \textbf{Higher-dimensional GRZ positivity vs.\ Lucas classification ($d \ge 4$):} For $G_{d,\alpha}(\mathbf{x}) = (1 - e_1(\mathbf{x}) + \alpha e_d(\mathbf{x}))^{-1}$, Theorem~\ref{thm:full_lucas} holds verbatim for every prime $p$ and every $d \ge 2$ (predicting borrow-free $\alpha$-invariance for $p \le d$ and intra-digit breakdown at the smallest prime $p > d$, to be established analytically beyond $d = 3$). In positivity theory, however, $V_\alpha(1,\dots,1) = d! - \alpha$ forces $\alpha^*(d) \le d!$, which drops strictly below the layer-sum threshold $\alpha_c(d) = (d-1)^{d-1}$ for all $d \ge 4$ (e.g., $4! = 24 < 27 = 3^3$). Thus $d = 3$ ($\alpha^*(3) = \alpha_c(3) = 4 < 6 = 3!$) is the largest dimension in which the layer-sum bifurcation governs global positivity.
+\end{enumerate}
+
+\FloatBarrier
+\section*{Data and Code Availability}
+All exact arithmetic scripts, \texttt{pytest} verification suites, independent recalculation scripts, OEIS audit tables, SHA-256 manifests, and LaTeX source files are archived under CC-BY-4.0 at \url{https://github.com/jlcostumero/Octet-Pascal-Deformed} (published upon release \texttt{v1.0.0}).
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. Released under CC-BY-4.0. \\
+\noindent\textbf{Verification and Tooling.} AI-assisted research planning, code review, and drafting workflows were audited through deterministic arbitrary-precision unit tests, independent recalculation, live CrossRef DOI validation, live OEIS lookup, and visual figure inspection.
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

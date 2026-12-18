@@ -1,0 +1,44 @@
+# Especificación paramétrica y baselines exactos — OP-2026-01 (SPEC_00)
+study_id: "OP-2026-01"
+parent_study: "none"
+protocol_version: "v1.0.0"
+
+recurrence_ssot:
+  gamma: 1
+  beta: 0
+  arithmetic: "exact_int_or_mod_p"
+
+baselines:
+  - id: "classic_pascal_3d"
+    gamma: 1
+    beta: 0
+    alpha: 0
+    invariants:
+      layer_sum: "3**n"
+      central_axis: "(3m)! / (m!)**3"
+      symmetry_group: "S_3"
+      mod_p_support: "prod_r binom(n_r + 2, 2)"
+      mod_p_dimension: "log_p(binom(p + 2, 3))"
+
+variants:
+  exact_constant_alpha:
+    alphas: [-1, 0, 1, 2, 3, 4, 5, 6]
+    max_n: 60
+    oeis_audit_max_n: 42
+  critical_sign_nucleation_sweep:
+    alphas_fraction: ["4", "41/10", "9/2", "5", "6"]
+    max_n: 60
+  modular_fractals:
+    primes: [2, 3, 5, 7]
+    alphas: [0, 1, 2, 3, 4]
+    max_n: 256
+    fit_range_n: [16, 256]
+    slice_layers: [63, 64]
+  exploratory_arithmetic_modulation:
+    confirmatorio: false
+    max_n: 80
+    regimes:
+      - id: "prime_layers"
+        rule: "alpha(n) = 4 if is_prime(n) else 0"
+      - id: "mobius_layers"
+        rule: "alpha(n) = 4 * mu(n)"

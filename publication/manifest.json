@@ -1,0 +1,332 @@
+{
+  "study_id": "OP-2026-01",
+  "generated_at_utc": "2026-12-18T16:52:58.087739+00:00",
+  "git_head": "",
+  "python_version": "3.12.3",
+  "libraries": {
+    "sympy": "1.14.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.5",
+    "pytest": "9.2.0"
+  },
+  "total_files_hashed": 63,
+  "files": [
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/STUDY.md",
+      "sha256": "44fcd2a2d9f57e9bf15330f8b9cd4a6b9c94459c9587bde01afb06eebb73ff78",
+      "size_bytes": 6424
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/audit/generate_study_manifest.py",
+      "sha256": "180956c22585dfd4f42e5ef762c3d05735fe13e1b418edd56618dfc4ed20d097",
+      "size_bytes": 4380
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/audit/t030_independent_recalc.py",
+      "sha256": "e7608804b05c7839eb3d97a3e72fa3ec46257356759c9485f1e8a00f1c8cedee",
+      "size_bytes": 6389
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/audit/t199_audit_paper.py",
+      "sha256": "3faa0c1c717d09bd3ac181e694b6675fa24976959832a98baaffc899c78f9857",
+      "size_bytes": 3825
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/config/variants.yaml",
+      "sha256": "88c8d8485b692f81f59655c19f0d6fb4c182d390cc4ebb4a2216b4988bde3f49",
+      "size_bytes": 1088
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/docs/T-000_prerregistro.md",
+      "sha256": "491d01646aa22da919733075cbea08f7928c0f595dd53f3e0a15f427a59b8437",
+      "size_bytes": 11214
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/arxiv_hits.json",
+      "sha256": "47f569a6a0b329c6ed650de5ea0ffaf31097e57bf2c3d52c593fd36feafe459b",
+      "size_bytes": 3207
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/novedad_y_brecha.md",
+      "sha256": "509dc1f109a2ffc8cb20d99d707b6e047ca326d74de85b85b1ca089db898eba9",
+      "size_bytes": 5718
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/oeis_audit.json",
+      "sha256": "89831d5617cf87db3d9ae7cfdca05535a63314fdc9367f45d83333b6a5fd2736",
+      "size_bytes": 14503
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/oeis_audit.md",
+      "sha256": "03a9ababe57df632049743c18930891703540af34b9d56c1d139c716b539e33d",
+      "size_bytes": 3681
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/sources_and_references.yaml",
+      "sha256": "3d0bbe500dcd8584c456c25bb8d25a52df89900414ec82906f2f9d3cd95a1a48",
+      "size_bytes": 6951
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/.zenodo.json",
+      "sha256": "5a60ec17fa45ff99d5b48cae322cc38a4cb2ae74b8d796485b4b45b4f986ce3c",
+      "size_bytes": 794
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/CITATION.cff",
+      "sha256": "377ef990ea397e024c7b0d960939a09b18f368e0976314b39e3518d09230fb60",
+      "size_bytes": 463
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig1_phase_transition.pdf",
+      "sha256": "488f66bff0c0f07f803818ba7973ff178d818a6d259abba7a7df6ed4f7ee3814",
+      "size_bytes": 23549
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig1_phase_transition.png",
+      "sha256": "51b507f1eefaa8565167229dac1d34726cd0d01b8be15b9d56ea4488af934977",
+      "size_bytes": 293670
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig2_critical_franel_nucleation.pdf",
+      "sha256": "f4c6adcd2477de1d7160214bfc8e6eae429e13fb9e9e1c820c0e6e61a63b42c7",
+      "size_bytes": 21952
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig2_critical_franel_nucleation.png",
+      "sha256": "2e450fa9a5550986fe4a18ee4577fa71f310b8af0b02bfa588d6d07c43abd721",
+      "size_bytes": 241302
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig3_modular_fractals.pdf",
+      "sha256": "9a2a5bf6d62db4a90cdb43f32fef2a6c30d1fc20503b1d955763841ae3f18ded",
+      "size_bytes": 27205
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig3_modular_fractals.png",
+      "sha256": "f24d5cd3422418d203997ba90f2c19e3834e71ff7fbe2f08caa77450b9d8fa89",
+      "size_bytes": 292287
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig4_slices_and_nucleation.pdf",
+      "sha256": "424fcf41cd0bc98e775b9f74666f02c86b5ab74b25140337817bf5ea8ae8ff7f",
+      "size_bytes": 694531
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/figures/fig4_slices_and_nucleation.png",
+      "sha256": "48715fe7112919062a72611fca1774a8fb14f93c942bea4cfc79386d5969fb7e",
+      "size_bytes": 345701
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/metrics_macros.tex",
+      "sha256": "854f718ad8efe18189a852085e4970f958d876de2586b44f9be54ec87a3acbdc",
+      "size_bytes": 8319
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/paper_op2026_01.pdf",
+      "sha256": "11bca81330c8d2334e9044f2d0f2f2cd4b62c99ca4f34849af6fcadc3f9dab14",
+      "size_bytes": 957049
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/paper_op2026_01.tex",
+      "sha256": "4b3543cb130cb994ebb705022917532cce450a436492e0598011699b7c89d337",
+      "size_bytes": 51020
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/references.bib",
+      "sha256": "92f1870518cbb07834c1c214d2a898882f68d2552fe4268ae20912735e7f16ce",
+      "size_bytes": 4410
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/summary_metrics.json",
+      "sha256": "b7d6f844fed21184b8c6be55e8932ecb38d947647ec8ecb40a40ebc7e6a64578",
+      "size_bytes": 5378
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/arithmetic_mod_results.json",
+      "sha256": "95ad0e18365c94e4bc3c8e648ae5a339cd45e73ddc327c3da14881134db7b64b",
+      "size_bytes": 5303
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/lucas_and_nucleation_upgrade.json",
+      "sha256": "095ac80ce7d84ba5ddb29146a150671d8513f2869ae264368ff6cdfb65d66439",
+      "size_bytes": 11501
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/modular_fractals.json",
+      "sha256": "68703f30683e5191b32c6a186dd423b98978d4f5cf63f533b457b62d3cf62ddb",
+      "size_bytes": 301716
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/oeis_candidates.txt",
+      "sha256": "617bbbb1d7af27af4a89688fb474a1e50a89284c71f0b9108dfaae41246b4af7",
+      "size_bytes": 3506
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-01.png",
+      "sha256": "4cd8a1888e71bc8ed2fab851ccae9956db865ea8241f21e371dfd1f146a27211",
+      "size_bytes": 322942
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-02.png",
+      "sha256": "3b668f824cb64391c2e9046cf9fb712f06cc90e13fc7f626604661286f49715d",
+      "size_bytes": 362606
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-03.png",
+      "sha256": "571afed84a4f1bf5b02d105d96af8c6c5bfa69b0145d9498071aa4ef1fc01f7a",
+      "size_bytes": 288501
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-04.png",
+      "sha256": "41a22c5c4c1b1c7f625f2199df9d873f33999d15e099eb87f14a0576c679f727",
+      "size_bytes": 278940
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-05.png",
+      "sha256": "9be0b2c3797e60ae026f6cbf49f686192a16c806ba542ba7af7171e58605993d",
+      "size_bytes": 376388
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-06.png",
+      "sha256": "b5c90ebcb889ce566d090ad2218abc1cbbf65eeedc15a31449d746c5551b1210",
+      "size_bytes": 352994
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-07.png",
+      "sha256": "84d5c0d38c98602ffe2764eba351c4801bf813b43fb6027d252d25458aba9a42",
+      "size_bytes": 297437
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-08.png",
+      "sha256": "a1186a6256287e63103061b265d2efd975b38ab63143a20efa89bf25aaf7e7fd",
+      "size_bytes": 307523
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-09.png",
+      "sha256": "8878c49a9abf03d98eb9bb5d29b461f5f51c8a87584115784cecf806f1d28050",
+      "size_bytes": 333843
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-10.png",
+      "sha256": "a026db1bc08ebd217c78404bf5348aeb830370c43fb5054bfd14f8eba8fb75f1",
+      "size_bytes": 336447
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_page-11.png",
+      "sha256": "4f79ed15486b0e648f2c6bb583c789a1a65ca270fa2e4e862eeab85a02c6c404",
+      "size_bytes": 53645
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-01.png",
+      "sha256": "1263db4c9fadf9a9326c05dacadbd0f11db32d6943f17c495ec67db3260fe5de",
+      "size_bytes": 351790
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-02.png",
+      "sha256": "ff2ea54b196a2e4e77e9de532f0cf4f91866cd77d964cb7d921b8258eb55aa93",
+      "size_bytes": 316953
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-03.png",
+      "sha256": "7cd11faf9d7280fece1041c4c6f698a3dc1b806ab56d0a9819cdb07092c87c0b",
+      "size_bytes": 311725
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-04.png",
+      "sha256": "cff749892f8ba500c8a5501323529ec92d2d2851c11e7b5a762b4398eb2c5b84",
+      "size_bytes": 262243
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-05.png",
+      "sha256": "04e44018052520c43a0a8f133680289a59aeff38224772139f1272a31023231e",
+      "size_bytes": 239187
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-06.png",
+      "sha256": "9954312be002b5429ad9fde2d2a2d2b6e6d9a71334041a488e0cb672d59c8068",
+      "size_bytes": 342236
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-07.png",
+      "sha256": "2dad2f66068e3e63837618b89d927fbe49e37b1eedadd17d72b56630edf6a9b5",
+      "size_bytes": 169486
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-08.png",
+      "sha256": "2f61b62bd1b3489be6ca5e71580678735138a8aa3adf1d480d16e6b622dff462",
+      "size_bytes": 184231
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-09.png",
+      "sha256": "b166e6fd2bca1816c976750f7b5e64c0e941ccb12b5f99e0044902c5faeedf36",
+      "size_bytes": 391238
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pdf_preview_v2_page-10.png",
+      "sha256": "441744e202c7dd0b0dcf85968bafde09d1ce3027271f4ae18f7e1bf28c60fd69",
+      "size_bytes": 301455
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/phase_analysis.json",
+      "sha256": "9af697fe8a1fad8780c2d28b3b4393918f60b71609e6b1af4fd65971677248da",
+      "size_bytes": 21655
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/pilot_metrics.json",
+      "sha256": "4cd8c41d5d30c5b99db39cee7cf8d1b8a8004b9291e93b4e81079ebd06d5fcbe",
+      "size_bytes": 4134
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/salidas/sequences_constant_alpha.json",
+      "sha256": "52a8cb8eb60b541bc1c714ca9f999c9a077944a2c965f94c06c739c457c512b1",
+      "size_bytes": 16501
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t010_build_refs_from_crossref.py",
+      "sha256": "ac42e127b4f578a3ec2979880ad6de50460166feab2bc1335fd5a12cf379f42c",
+      "size_bytes": 13768
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t010_oeis_audit.py",
+      "sha256": "612081a14c5d1883a0484abcb531e8a5278a4c50d26d241ec38f2b9ba638529b",
+      "size_bytes": 7118
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t015_pilot.py",
+      "sha256": "78f68f732f39f5c3cb7a375ba67e1f27b28d37401bf77c61521cae8ae13fd607",
+      "size_bytes": 8942
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t020_build_figures_and_macros.py",
+      "sha256": "c7eb736d740575fec0f5c5a6ec8a0429fd8972520236494707d84312fd515bc0",
+      "size_bytes": 11000
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t020_exact_and_phase.py",
+      "sha256": "5652b5b2433feb0b18a882d1de7b7bb46862174812f8b75e21504c80ca0a20bd",
+      "size_bytes": 5775
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t020_exploratory_modulation.py",
+      "sha256": "5c05a3cc41a18bcef85dce3dbc45af8dd3b429fc6f8a5e4473297f282df38bf5",
+      "size_bytes": 2867
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t020_modular_fractals.py",
+      "sha256": "b788e077c0f037f10eae3f113b2581cd8d23624a2e7156ed1f514813a7831518",
+      "size_bytes": 4279
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t199_lucas_and_nucleation_upgrade.py",
+      "sha256": "f6319441b66a9e1cb81dd4e846938ace8863447171a3f400036380f706679093",
+      "size_bytes": 7394
+    },
+    {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/tests/test_op01_invariants.py",
+      "sha256": "a2e204f34b1f33b4bc64cea748a8dfc3e500514449b61d8846860754a95468ad",
+      "size_bytes": 13539
+    }
+  ]
+}
