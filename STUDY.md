@@ -2,7 +2,7 @@
 study_id: "OP-2026-01"
 slug: "deformed_pascal"
 title: "Octahedron-Deformed 3D Pascal Pyramid: Critical Phase Transition, ACSV Asymptotics, and Modular Fractals"
-status: en_curso            # idea | borrador | en_curso | en_revision | publicado_congelado
+status: publicado_congelado            # idea | borrador | en_curso | en_revision | publicado_congelado
 created_at: "2026-12-17"
 parent_studies:
   - id: "none"
@@ -16,17 +16,19 @@ shared_core_modules:
   - "core/recurrence_engine.py"
   - "core/oeis_checker.py"
 publication_registry:
-  published_date: null
+  published_date: "2026-12-21"
   github_repo: "https://github.com/jlcostumero/Octet-Pascal-Deformed"
-  github_release_tag: null
-  zenodo_concept_doi: null
-  zenodo_version_dois: {}
+  github_release_tag: "v1.0.0"
+  zenodo_concept_doi: "10.5281/zenodo.25465861"
+  zenodo_version_dois:
+    v1.0.0: "10.5281/zenodo.25465862"
+    v1.0.1: "10.5281/zenodo.25466200"
   orcid: "0009-0009-6913-6954"
-  airr_case_id: null
-  airr_status: null
-  airr_pdf_sha256: null
-  airr_ark_or_url: null
-  secret_key_file: null     # ej. airr_OP-2026-01_SUB-XXXX.secret (IGNORADO por Git)
+  airr_case_id: "SUB-145CEDF41108DC31"
+  airr_status: "under_review"
+  airr_pdf_sha256: "f2f0c0a76f495a4a243b72c9d587161b7da0830562520cb82994058214c0b6a3"
+  airr_ark_or_url: "https://submit.airr.science/case/SUB-145CEDF41108DC31"
+  secret_key_file: "airr_OP-2026-01.secret"     # IGNORADO por Git (*.secret)
 ---
 
 # OP-2026-01 — Octahedron-Deformed 3D Pascal Pyramid: Critical Phase Transition, ACSV Asymptotics, and Modular Fractals

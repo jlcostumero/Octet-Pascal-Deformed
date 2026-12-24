@@ -1,6 +1,6 @@
 {
   "study_id": "OP-2026-01",
-  "generated_at_utc": "2026-12-18T16:52:58.087739+00:00",
+  "generated_at_utc": "2026-12-24T15:52:27.259737+00:00",
   "git_head": "",
   "python_version": "3.12.3",
   "libraries": {
@@ -11,12 +11,12 @@
     "yaml": "6.0.5",
     "pytest": "9.2.0"
   },
-  "total_files_hashed": 63,
+  "total_files_hashed": 64,
   "files": [
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/STUDY.md",
-      "sha256": "44fcd2a2d9f57e9bf15330f8b9cd4a6b9c94459c9587bde01afb06eebb73ff78",
-      "size_bytes": 6424
+      "sha256": "f6058315a08fb6e7eae44de57a164a6caca1b9068748e71be9772d952694f1d6",
+      "size_bytes": 6675
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/audit/generate_study_manifest.py",
@@ -30,7 +30,7 @@
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/audit/t199_audit_paper.py",
-      "sha256": "3faa0c1c717d09bd3ac181e694b6675fa24976959832a98baaffc899c78f9857",
+      "sha256": "66a0f7448c6aa448a6629f180d019348b58ed7e98afa33df0d941978eefb44b7",
       "size_bytes": 3825
     },
     {
@@ -65,17 +65,17 @@
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/kb/sources_and_references.yaml",
-      "sha256": "3d0bbe500dcd8584c456c25bb8d25a52df89900414ec82906f2f9d3cd95a1a48",
-      "size_bytes": 6951
+      "sha256": "5c921f962321662fc1b9ef5f41f5a7f19fe0a19c7bd32365ca00e2e388cc883f",
+      "size_bytes": 8461
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/.zenodo.json",
-      "sha256": "5a60ec17fa45ff99d5b48cae322cc38a4cb2ae74b8d796485b4b45b4f986ce3c",
-      "size_bytes": 794
+      "sha256": "b556596ddebd622a1a1784713e8e82da2880cd1e4215cc0815eb1849128d7206",
+      "size_bytes": 852
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/CITATION.cff",
-      "sha256": "377ef990ea397e024c7b0d960939a09b18f368e0976314b39e3518d09230fb60",
+      "sha256": "4cf1b1a0342b644e33f7a96688575327819b1d4a78b83b5db6718573de842b18",
       "size_bytes": 463
     },
     {
@@ -125,18 +125,18 @@
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/paper_op2026_01.pdf",
-      "sha256": "11bca81330c8d2334e9044f2d0f2f2cd4b62c99ca4f34849af6fcadc3f9dab14",
-      "size_bytes": 957049
+      "sha256": "469ccf41edaf70d75aef961ec4ba4780696dc19deac94263b596c0d4ebeda27e",
+      "size_bytes": 972599
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/paper_op2026_01.tex",
-      "sha256": "4b3543cb130cb994ebb705022917532cce450a436492e0598011699b7c89d337",
-      "size_bytes": 51020
+      "sha256": "920b22f3cf5727840131eb098a6cad446bb87bab37a0c54e141ae70d714be39f",
+      "size_bytes": 58098
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/references.bib",
-      "sha256": "92f1870518cbb07834c1c214d2a898882f68d2552fe4268ae20912735e7f16ce",
-      "size_bytes": 4410
+      "sha256": "fdbb406ebf28b340a04ddf700fa558c1cf7a4a0ff36950cc86fa412f6743e99f",
+      "size_bytes": 5294
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/publication/summary_metrics.json",
@@ -319,14 +319,19 @@
       "size_bytes": 4279
     },
     {
+      "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t199_export_modular_appendix.py",
+      "sha256": "ec39ff78e7fb443c0a3429e831b173132b39f6c27c31f7e00970dac999a01249",
+      "size_bytes": 6739
+    },
+    {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/scripts/t199_lucas_and_nucleation_upgrade.py",
       "sha256": "f6319441b66a9e1cb81dd4e846938ace8863447171a3f400036380f706679093",
       "size_bytes": 7394
     },
     {
       "path": "Octet-Pascal-Research/studies/OP-2026-01_deformed_pascal/tests/test_op01_invariants.py",
-      "sha256": "a2e204f34b1f33b4bc64cea748a8dfc3e500514449b61d8846860754a95468ad",
-      "size_bytes": 13539
+      "sha256": "f45f653cce86c5f3fd2e08420a473c89a93a2d118afbfdcbc5018236c3d948b1",
+      "size_bytes": 18861
     }
   ]
 }

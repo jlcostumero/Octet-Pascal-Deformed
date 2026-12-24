@@ -1,16 +1,19 @@
-Multi-License Notice — Octet-Pascal-Deformed (Release v1.0.0)
+Multi-License Notice — Octet-Pascal-Research (Cluster Monorepo)
 Copyright (c) 2026 Jose Luis Costumero Burgos
 
-This repository and accompanying Zenodo archive are released under explicit
-per-artifact open licenses (defensive open publication):
+This monorepo hosts the Octet-Pascal-Research cluster (studies OP-2026-01 ..
+OP-2026-13 and OP-2026-FIN). Each paper is published independently from its
+own clean release package (see `studies/<ID>/publication/build_release.py`)
+to its own GitHub repository and Zenodo Concept DOI. The per-artifact open
+licenses of each released package are:
 
-1. Manuscript, Documentation, and Original Figures (`publication/paper_op2026_01.pdf`,
-   `publication/paper_op2026_01.tex`, `publication/figures/`, `STUDY.md`,
+1. Manuscript, Documentation, and Original Figures (`publication/*.pdf`,
+   `publication/*.tex`, `publication/figures/`, `STUDY.md`,
    `docs/T-000_prerregistro.md`, `audit/`):
    Creative Commons Attribution 4.0 International (CC-BY-4.0)
    https://creativecommons.org/licenses/by/4.0/
 
-2. Source Code (`core/`, `scripts/`, `tests/`):
+2. Source Code (`core/`, `engine/`, `scripts/`, `tests/`, `panel/`):
    MIT License
 
    Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -31,7 +34,8 @@ per-artifact open licenses (defensive open publication):
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
 
-3. Reproducible Numerical Datasets (`salidas/*.json`, `publication/summary_metrics.json`,
-   `publication/manifest.json`, `kb/sources_and_references.yaml`):
+3. Reproducible Numerical Datasets (`salidas/*.json`, `salidas/*.csv`,
+   `publication/summary_metrics.json`, `publication/manifest.json`,
+   `kb/sources_and_references.yaml`):
    Creative Commons Zero v1.0 Universal (CC0-1.0 Public Domain Dedication)
    https://creativecommons.org/publicdomain/zero/1.0/

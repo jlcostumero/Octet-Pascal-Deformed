@@ -45,6 +45,39 @@ references:
     pages: "255-264"
     year: 2008
     relevance: "Positividad de la función racional de Szegő; conexión directa con G_{1,0,alpha}."
+  - key: "askey1972rational"
+    pillar: "positivity_rational"
+    type: "article"
+    doi: "10.1080/00029890.1972.11993045"
+    authors: ["Richard Askey", "George Gasper"]
+    title: "Certain Rational Functions Whose Power Series Have Positive Coefficients"
+    journal: "The American Mathematical Monthly"
+    volume: "79"
+    pages: "327-341"
+    year: 1972
+    relevance: "Positividad de funciones racionales (enfoque Szegő/Askey–Gasper); referencia clásica solicitada por el árbitro para la diagonal de G_{1,0,alpha}."
+  - key: "ismail1979combinatorial"
+    pillar: "positivity_rational"
+    type: "article"
+    doi: "10.1137/0510045"
+    authors: ["Mourad E. H. Ismail", "M. V. Tamhankar"]
+    title: "A Combinatorial Approach to Some Positivity Problems"
+    journal: "SIAM Journal on Mathematical Analysis"
+    volume: "10"
+    pages: "478-485"
+    year: 1979
+    relevance: "Enfoque combinatorio (Master Theorem de MacMahon) para problemas de positividad; referencia clásica solicitada por el árbitro."
+  - key: "straub2015positivity"
+    pillar: "positivity_rational"
+    type: "article"
+    doi: "10.1016/j.jat.2014.05.012"
+    authors: ["Armin Straub", "Wadim Zudilin"]
+    title: "Positivity of rational functions and their diagonals"
+    journal: "Journal of Approximation Theory"
+    volume: "195"
+    pages: "57-69"
+    year: 2015
+    relevance: "Positividad de funciones racionales y de sus diagonales; referencia clásica solicitada por el árbitro para la diagonal de G_{1,0,alpha}."
   - key: "pemantle2013acsv"
     pillar: "acsv_asymptotics"
     type: "book"

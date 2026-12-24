@@ -241,6 +241,123 @@ def test_full_lucas_property_all_primes():
 
 
 # --------------------------------------------------------------------------
+# 10. p=5 cancellation locus and pointwise support equality A_{5,2} == A_{5,3}
+# --------------------------------------------------------------------------
+def test_p5_cancellation_locus_and_pointwise_support_equality():
+    # Multinomial coefficient (a+b+c-2r; r, a-r, b-r, c-r), exact int arithmetic.
+    def multinom(a: int, b: int, c: int, r: int) -> int:
+        n = a + b + c
+        return math.factorial(n - 2 * r) // (
+            math.factorial(r) * math.factorial(a - r)
+            * math.factorial(b - r) * math.factorial(c - r)
+        )
+
+    # Count, for each triple (a,b,c) in {0..4}^3, the number of indices
+    # r in {0..min(a,b,c)} with multinom not congruent to 0 mod 5.
+    nonzero_counts = {}
+    for a in range(5):
+        for b in range(5):
+            for c in range(5):
+                cnt = sum(
+                    1 for r in range(min(a, b, c) + 1)
+                    if multinom(a, b, c, r) % 5 != 0
+                )
+                nonzero_counts[(a, b, c)] = cnt
+
+    # Exactly 5 triples have >= 2 nonzero terms mod 5.
+    ge2 = sorted(t for t, cnt in nonzero_counts.items() if cnt >= 2)
+    assert ge2 == [(1, 1, 1), (1, 1, 2), (1, 2, 1), (2, 1, 1), (2, 2, 2)], \
+        f"triples con >=2 términos no nulos mod 5: {ge2}"
+    assert len(ge2) == 5, f"esperados 5 triples, obtenidos {len(ge2)}"
+
+    # Pointwise cancellation of V_alpha at those triples (exact mod 5).
+    def V(alpha: int, a: int, b: int, c: int) -> int:
+        return sum(
+            (-alpha) ** r * multinom(a, b, c, r)
+            for r in range(min(a, b, c) + 1)
+        ) % 5
+
+    # alpha=1: (1,1,1) and the 3 permutations of (1,1,2) cancel (4 cancellations).
+    assert all(V(1, *t) == 0 for t in [(1, 1, 1), (1, 1, 2), (1, 2, 1), (2, 1, 1)]), \
+        "alpha=1: cancelaciones esperadas en (1,1,1) y permutaciones de (1,1,2)"
+    assert V(1, 2, 2, 2) == 2, "alpha=1: (2,2,2) no debe cancelarse"
+    # alpha=4: only (2,2,2) cancels (1 cancellation).
+    assert V(4, 2, 2, 2) == 0, "alpha=4: (2,2,2) debe cancelarse"
+    assert all(V(4, *t) != 0 for t in [(1, 1, 1), (1, 1, 2), (1, 2, 1), (2, 1, 1)]), \
+        "alpha=4: los otros 4 triples no deben cancelarse"
+
+    # K(5,1) = 65 - 4 = 61 and K(5,4) = 65 - 1 = 64 via the exact engine.
+    def cube_K(alpha: int, p: int) -> int:
+        _, layers = run_unified_recurrence(
+            max_n=3 * (p - 1), gamma=1, beta=0, alpha=alpha, modulus=p,
+            store_layers=set(range(3 * (p - 1) + 1)),
+        )
+        K = 0
+        for n in range(3 * (p - 1) + 1):
+            for (i, j), v in layers[n].items():
+                k = n - i - j
+                if i < p and j < p and k < p and int(v) % p != 0:
+                    K += 1
+        return K
+
+    assert cube_K(1, 5) == 61, f"K(5,1)={cube_K(1, 5)} != 61"
+    assert cube_K(4, 5) == 64, f"K(5,4)={cube_K(4, 5)} != 64"
+
+    # alpha in {2,3}: 0 cancellations and identical pointwise supports of size 65.
+    def support(alpha: int, p: int) -> set:
+        _, layers = run_unified_recurrence(
+            max_n=3 * (p - 1), gamma=1, beta=0, alpha=alpha, modulus=p,
+            store_layers=set(range(3 * (p - 1) + 1)),
+        )
+        sup = set()
+        for n in range(3 * (p - 1) + 1):
+            for (i, j), v in layers[n].items():
+                k = n - i - j
+                if i < p and j < p and k < p and int(v) % p != 0:
+                    sup.add((i, j, k))
+        return sup
+
+    sup2 = support(2, 5)
+    sup3 = support(3, 5)
+    assert sup2 == sup3, "A_{5,2} != A_{5,3} punto a punto"
+    assert len(sup2) == 65, f"|A_{5,2}|={len(sup2)} != 65"
+    assert len(sup3) == 65, f"|A_{5,3}|={len(sup3)} != 65"
+
+
+# --------------------------------------------------------------------------
+# 11. First sign change of S_5(n) and p=7 / p=11 polynomial distinctness
+# --------------------------------------------------------------------------
+def test_S5_first_sign_change_and_p7_p11_distinctness():
+    # Exact layer sums S_5(n) for n = 0..15 (alpha = 5, exact int engine).
+    summaries, _ = run_unified_recurrence(max_n=15, gamma=1, beta=0, alpha=5)
+    S5 = [s.layer_sum for s in summaries]
+    assert all(isinstance(x, int) for x in S5), "S_5(n) no es entero exacto"
+    first_neg = next(n for n, s in enumerate(S5) if s < 0)
+    assert first_neg == 11, f"primer n con S_5(n)<0 es {first_neg}, esperado 11"
+    assert S5[10] > 0, f"S_5(10)={S5[10]} no es positivo"
+    assert S5[11] < 0, f"S_5(11)={S5[11]} no es negativo"
+
+    # p=7 and p=11: all P_{p,alpha}(q) distinct pairwise over {0..p-1}^3.
+    def cube_poly(alpha: int, p: int) -> tuple:
+        _, layers = run_unified_recurrence(
+            max_n=3 * (p - 1), gamma=1, beta=0, alpha=alpha, modulus=p,
+            store_layers=set(range(3 * (p - 1) + 1)),
+        )
+        poly = [0] * (3 * (p - 1) + 1)
+        for n in range(3 * (p - 1) + 1):
+            for (i, j), v in layers[n].items():
+                k = n - i - j
+                if i < p and j < p and k < p and int(v) % p != 0:
+                    poly[i + j + k] += 1
+        return tuple(poly)
+
+    for p in (7, 11):
+        polys = [cube_poly(a, p) for a in range(p)]
+        assert len({tuple(P) for P in polys}) == p, \
+            f"p={p}: los P_{{p,alpha}} no son distintos dos a dos"
+
+
+# --------------------------------------------------------------------------
 # 9. Exact Lucas digit counts and p=5 equivalence P_{5,2} == P_{5,3}
 # --------------------------------------------------------------------------
 def test_exact_lucas_digit_counts_and_p5_equivalence():
